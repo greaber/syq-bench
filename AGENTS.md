@@ -13,13 +13,13 @@ The user does not read PR descriptions, review reports, triage notes, plans, or 
 
 - **Coordination-only primary checkout:** Never edit tracked files, commit, or switch branches in the primary `master` checkout. Preserve and report inherited dirtiness; only gitignored files and worktree/branch admin belong there.
 - **`master` means `origin/master`:** Local `master` may be stale; fetch first (`git fetch origin master`) before comparing or branching.
-- **1:1 task worktree:** Check `git status` and `git worktree list` before starting any repo-changing task in a dedicated worktree (unless already running inside one created for this task):
+- **1:1 task worktree:** Check `git status`, `git worktree list`, and the primary checkout's `current-plans/` (when present) before starting any repo-changing task in a dedicated worktree (unless already running inside one created for this task):
   ```bash
   git fetch origin master
   git worktree add --no-track .worktrees/<task> -b <task> origin/master
   ```
   If the primary checkout uses `current-plans/`, symlink it (`ln -s ../../current-plans .worktrees/<task>/current-plans`) rather than copying. Use plain `git` commands (`EnterWorktree` and `ExitWorktree` are denied in `.claude/settings.json`). Reuse an existing worktree only when you created it for this task or the user named it. Verify `git rev-parse --show-toplevel` before edits and pass explicit `cd`/`-C` per command.
-- **Clean state:** Require a clean worktree (prefer checkpoint commits over stashes; never `reset` to discard work) before synchronizing (`rebase`/`reset`) or deleting a worktree/branch. If a safety stash is necessary, name it for the task, include untracked files, restore and verify afterwards, and report any retained stash.
+- **Clean state:** Require a clean worktree (prefer checkpoint commits over stashes; never `reset` to discard work) before synchronizing (`rebase`/`reset`), and ensure a clean tree with no retained task-related stash or unintegrated commits before deleting a worktree/branch. If a safety stash is necessary, name it for the task, include untracked files, restore and verify afterwards, and report any retained stash.
 - **PRs and status:** Open ready-for-review PRs by default (draft only when asked or unsafe to merge) and push before handing back. Name the exact short commit SHA in every branch/PR report (even `"unchanged at ab12cd3"`). Record finished local checks in the PR description as a `Check | SHA | Result` table keeping each check's actual SHA.
 - **Merge policy:**
   - Merge your own PR once independent review finishes (findings fixed or declined with reason) and required checks pass at that exact SHA, for clear in-scope technical improvements (note minor edge-case shifts in plain English).
