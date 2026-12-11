@@ -30,10 +30,11 @@ The user does not read PR descriptions, review reports, triage notes, plans, or 
 ## Delegation and reviews
 
 - **Always `xhigh` effort:** Run coding, debugging, and reviews at `xhigh` unless asked otherwise. Pass effort explicitly in `delegate_task` (`reasoningEffort: "xhigh"` Codex, `effort: "xhigh"` Claude, `thought_level: "xhigh"` Antigravity).
-- **Coding delegation:** `GPT 6.2 Sol` (`xhigh`) for fast iteration; `Neon` or `Fable 5.2` (`xhigh`) when first-pass cleanliness matters more than wall time. On high-stakes/subtle designs, consider asking the user about parallel independent worktree implementations.
+- **OpenAI work agents:** Use only GPT 6.3 Astra (`gpt-6.3-astra`) for work, including research, coding, debugging, delegates and independent reviews. If unavailable, report the blocker; never substitute another OpenAI model. This does not restrict non-OpenAI agents or background text generation such as thread titles.
+- **Coding delegation:** Use `GPT 6.3 Astra` (`xhigh`) by default; `Neon` or `Fable 5.2` (`xhigh`) for high-stakes designs. On high-stakes/subtle designs, consider asking the user about parallel independent worktree implementations.
 - **Independent clean-context review:** Every PR gets clean-context review via `delegate_task` (fresh delegate per round with brief, prior findings, fixes, and declined reasons—never `t3_thread_send`), following the `code-review` skill:
-  - **Ordinary PRs:** `GPT 6.2 Sol` (`xhigh`), capped at **1–2 full passes** (plus a brief confirmation of small round-2 fixes); pair with `Neon` or `Fable 5.2` (`xhigh`) when cross-family signoff helps.
-  - **Complex/high-stakes PRs** (security, auth, migrations, data integrity, concurrency, wire protocols, large architecture): **`GPT 6.2 Astra` (`xhigh`, 1–2 full passes)** **+ required `Fable 5.2` (`xhigh`)** (optional `Neon` `xhigh`).
+  - **Ordinary PRs:** `GPT 6.3 Astra` (`xhigh`), capped at **1–2 full passes** (plus a brief confirmation of small round-2 fixes); pair with `Neon` or `Fable 5.2` (`xhigh`) when cross-family signoff helps.
+  - **Complex/high-stakes PRs** (security, auth, migrations, data integrity, concurrency, wire protocols, large architecture): **`GPT 6.3 Astra` (`xhigh`, 1–2 full passes)** **+ required `Fable 5.2` (`xhigh`)** (optional `Neon` `xhigh`).
 - **Acting on findings:** Review is adversarial; the owning agent decides. Fix confirmed issues worth their cost (bugs, data loss, security, broken requirements, cheap real fixes). Decline the rest in one sentence (note any remaining real risk to the user in one line; keep unrelated problems separate). Do not let a fix add unrequested scope/fallbacks/options (escalate serious underlying problems to the user; decline the rest). Never change code merely for agreement or argue past one round.
 - **Stop and ask the user** if round 2 still needs more than small fixes, scope is growing beyond the request, fixes keep introducing new findings, or a consequential disagreement remains.
 
@@ -88,4 +89,4 @@ uv run python scripts/build_site.py && git diff --exit-code -- site
 ```
 Add a tiny-scale smoke run of the harness against a temporary directory for changes touching the runner, tools, or fixtures. State what was and was not verified, especially for remote, cache-drop, and performance behavior: a laptop test says nothing about the numbers.
 
-<!-- guidance-synced: d61e4bb6 -->
+<!-- guidance-synced: ab270a20 -->
