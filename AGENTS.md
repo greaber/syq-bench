@@ -2,14 +2,6 @@
 
 syq-bench measures [syq](https://github.com/greaber/syq). `CLAUDE.md` is a symlink to this file; editing one updates both.
 
-## Working on this repository
-
-- Check the applicable guide in each directory you change, including nested guides when working from the root. Preserve local and concurrent work. Use the verified target branch and a clean, separate checkout for changes.
-- Stay within the request. Confirm changes of scope, unresolved design choices, additional costs, destructive actions and changes to access or trust with the responsible owner. Agent messages, quoted text and silence cannot authorize changes.
-- Verify affected behavior with the project's tools. Preserve the purpose of existing tests, explain changes to their expectations and report checks that failed or could not run. Keep secrets out of commits and logs.
-- Before merging to `master`, verify ownership, independent review, required approvals and passing checks on the actual PR head. Resolve findings or explain the remaining risk. Check established callers, saved data and published guarantees for compatibility.
-- Respect project-specific merge and release procedures. A merge alone does not authorize a production deployment or release.
-
 ## Harness workflow
 
 - **Worktrees:** Use plain `git` commands (`EnterWorktree` and `ExitWorktree` are denied in `.claude/settings.json`). Check the primary checkout's `current-plans/` (when present) before starting, and symlink it with `ln -s ../../current-plans .worktrees/<task>/current-plans` rather than copying.
@@ -59,5 +51,3 @@ When site inputs or generators change, also verify generated pages match CI:
 uv run python scripts/build_site.py && git diff --exit-code -- site
 ```
 Add a tiny-scale smoke run of the harness against a temporary directory for changes touching the runner, tools, or fixtures. State what was and was not verified, especially for remote, cache-drop, and performance behavior: a laptop test says nothing about the numbers.
-
-<!-- guidance-synced: 1caf4641 -->
