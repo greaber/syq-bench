@@ -13,6 +13,7 @@ syq-bench measures [syq](https://github.com/greaber/syq). `CLAUDE.md` is a symli
 ## Harness workflow
 
 - **Worktrees:** Use plain `git` commands (`EnterWorktree` and `ExitWorktree` are denied in `.claude/settings.json`). Check the primary checkout's `current-plans/` (when present) before starting, and symlink it with `ln -s ../../current-plans .worktrees/<task>/current-plans` rather than copying.
+- If a safety stash is necessary, name it for the task, include untracked files, restore and verify it afterwards, and report any retained stash.
 - Keep measured numbers in `results/` as data rather than prose. Keep `current-plans/` gitignored for brief handoffs.
 - Fix missing dependencies with `uv sync --group dev`, not global installs or unpinned sources.
 - **Benchmark processes:** Benchmarks run for minutes. Treat exit status or the JSON result as the machine-readable contract rather than grepping table text. Track the original background handle, never launch a second copy, and stop owned commands by process group so no `syq`, `rsync`, or remote `ssh` survives as a stale worker.
